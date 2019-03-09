@@ -49,12 +49,9 @@ nginx (1.14.2-1ppa~stable) xenial; urgency=medium
 
 -- rtCamp <easyengine@example.com>  Sat, 04 Feb 2017 03:05:53 +0530
 ```
-    This revision number of the build in bold has to be changed to build it
-    successfully.  
-    (1.14.2-1ppa~stable)  
-    This will download the latest Nginx source, the modules from their respective
-    Github links, modify the changelog and create the whole directory structure at
-    `~/PPA/nginx`
+This revision number of the build in bold has to be changed to build it
+successfully.  (1.14.2-1ppa~stable) This will download the latest Nginx source, the modules from their respective
+Github links, modify the changelog and create the whole directory structure at `~/PPA/nginx`
 
 9. Go to the nginx directory (check the latest version)
 
