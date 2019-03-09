@@ -43,11 +43,11 @@ bash ppa.sh nginx wordops@example.com
 8. At the end of the script’s run, you will find the **CHANGELOG** open in vim.
 
 ```bash
-    nginx (1.14.2-1ppa~stable) xenial; urgency=medium
+nginx (1.14.2-1ppa~stable) xenial; urgency=medium
 
-    * Use new stable nginx source.
+  * Use new stable nginx source.
 
-    -- rtCamp <easyengine@example.com>  Sat, 04 Feb 2017 03:05:53 +0530
+-- rtCamp <easyengine@example.com>  Sat, 04 Feb 2017 03:05:53 +0530
 ```
     This revision number of the build in bold has to be changed to build it
     successfully.  
