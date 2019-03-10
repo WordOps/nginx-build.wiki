@@ -8,7 +8,7 @@
 ```bash
 mkdir ~/nginx-build
 cd ~/nginx-build
-docker run --name=nginx-build -dit -v $PWD:/root/data rtcamp/nginx-build bash
+docker run --name=nginx-build -dit -v $PWD:/root/data virtubox/nginx-build bash
 ```
 
 2. Copy the GPG keys(both public and private) to `~/nginx-build` and if you don't have one, you can check [here](https://github.com/EasyEngine/nginx-build/wiki/Generating-GPG-Keys), how to create one. 
