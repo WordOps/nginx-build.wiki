@@ -37,7 +37,7 @@ export DEBFULLNAME="WordOps"
 
 7. Run the script with the _latest **stable** release_ and **your email id**.
 ```bash
-bash ppa.sh nginx wordops@example.com
+bash ppa.sh wordops@example.com
 ```
 
 8. At the end of the script’s run, you will find the **CHANGELOG** open in vim.
