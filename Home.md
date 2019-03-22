@@ -11,7 +11,7 @@ cd ~/nginx-build
 docker run --name=nginx-build -dit -v $PWD:/root/data virtubox/nginx-build bash
 ```
 
-2. Copy the GPG keys(both public and private) to `~/nginx-build` and if you don't have one, you can check [here](https://github.com/EasyEngine/nginx-build/wiki/Generating-GPG-Keys), how to create one. 
+2. Copy the GPG keys(both public and private) to `~/nginx-build` and if you don't have one, you can check [here](https://github.com/WordOps/nginx-build/wiki/Generating-GPG-Keys), how to create one. 
 
 3. Enter the container.
 ```bash
@@ -47,7 +47,7 @@ nginx (1.14.2-1ppa~stable) xenial; urgency=medium
 
   * Use new stable nginx source.
 
--- rtCamp <easyengine@example.com>  Sat, 04 Feb 2017 03:05:53 +0530
+-- WordOps <contact@wordops.io>  Sat, 04 Feb 2017 03:05:53 +0530
 ```
 This revision number of the build in bold has to be changed to build it
 successfully.  (1.14.2-1ppa~stable) This will download the latest Nginx source, the modules from their respective
@@ -56,14 +56,14 @@ Github links, modify the changelog and create the whole directory structure at `
 9. Go to the nginx directory (check the latest version)
 
 ```bash
-cd ~/PPA/nginx/nginx-1.1*
+cd ~/PPA/nginx/nginx-1.14.2
 ```
 
 10. Start the packaging with the GPG keys that you have exported. If in doubt about GPGKEY, you can check [this page.](https://github.com/WordOps/nginx-build/wiki/Generating-GPG-Keys)
 ```bash
-debuild -S -sa -k88649AAD
+debuild -S -sa -k97BAD476
 ```
-This is the key ID for rtCamp's GPG key. You will be asked for a password. Get the password for the GPG key.
+This is the key ID for WordOps GPG key. You will be asked for a password. Get the password for the GPG key.
 
 11. Checkout the repository. If you don't have a repository, go to [Opensuse Build Service](https://build.opensuse.org), and create one
 ```bash
@@ -74,7 +74,7 @@ osc co home:virtubox
 
 12. Remove the current files from the nginx repo.
 ```bash
-cd home:virtubox/nginx
+cd home\:virtubox\:WordOps/nginx
 osc rm *
 ```
 
@@ -83,7 +83,7 @@ directory. Only the files you already see [here](https://build.opensuse.org/pack
 will be necessary.  
 Copy the files from `~/PPA/nginx` to `~/home:virtubox/nginx`.
 ```bash
-rsync -avzP --exclude="modules" --exclude="nginx-1.14.2" ~/PPA/nginx/ ~/home:virtubox/nginx/
+rsync -avzP --exclude="modules" --exclude="nginx-1.14.2" ~/PPA/nginx/ ~/home:virtubox:WordOps/nginx/
 ```
 
 14. Add the new files to the repo.
