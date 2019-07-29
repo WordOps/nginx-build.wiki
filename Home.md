@@ -1,5 +1,7 @@
 ## The Process
 
+### Building your package
+
 **WARNING:** *Before starting go through the links on the [reference page](https://github.com/WordOps/nginx-build/wiki/References).*
 
 **NOTE:** *This guide is for building the version 1.16.0 of Nginx. You might need to change the commands according to the latest stable version of Nginx.*
@@ -65,6 +67,10 @@ debuild -S -sa -k97BAD476
 ```
 This is the key ID for WordOps GPG key. You will be asked for a password. Get the password for the GPG key.
 
+### Uploading the package to the repositories 
+
+#### Opensuse Build Service
+
 11. Checkout the repository. If you don't have a repository, go to [Opensuse Build Service](https://build.opensuse.org), and create one
 ```bash
 cd ~
@@ -95,5 +101,9 @@ osc add *
 ```bash
 osc ci -m “Revision message describing any changes”
 ```
+
+#### LaunchPad PPA
+
+
 
 17. Pat yourself on the back for a job well done. :)
