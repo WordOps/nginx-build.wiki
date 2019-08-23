@@ -4,7 +4,7 @@
 
 **WARNING:** *Before starting go through the links on the [reference page](https://github.com/WordOps/nginx-build/wiki/References).*
 
-**NOTE:** *This guide is for building the version 1.16.0 of Nginx. You might need to change the commands according to the latest stable version of Nginx.*
+**NOTE:** *This guide is for building the version 1.16.1 of Nginx. You might need to change the commands according to the latest stable version of Nginx.*
 
 1. Start the container.
 ```bash
@@ -45,25 +45,25 @@ bash ppa.sh wordops@example.com
 8. At the end of the script’s run, you will find the **CHANGELOG** open in vim.
 
 ```bash
-nginx (1.16.0-1ppa~stable) xenial; urgency=medium
+nginx (1.16.1-1ppa~stable~ubuntu16.04.2) xenial; urgency=medium
 
-  * Use new stable nginx source.
+  * Update to Nginx 1.16.1 in response to HTTP/2 vulnerabilities
 
--- WordOps <contact@wordops.io>  Sat, 04 Feb 2017 03:05:53 +0530
+ -- Thomas SUCHON <thomas@virtubox.net>  Fri, 23 Aug 2019 01:03:00 +0530
 ```
 This revision number of the build in bold has to be changed to build it
-successfully.  (1.16.0-1ppa~stable) This will download the latest Nginx source, the modules from their respective
+successfully.  (1.16.1-1ppa~stable~ubuntu16.04.2) This will download the latest Nginx source, the modules from their respective
 Github links, modify the changelog and create the whole directory structure at `~/PPA/nginx`
 
 9. Go to the nginx directory (check the latest version)
 
 ```bash
-cd ~/PPA/nginx/nginx-1.16.0
+cd ~/PPA/nginx/nginx-1.16.1
 ```
 
 10. Start the packaging with the GPG keys that you have exported. If in doubt about GPGKEY, you can check [this page.](https://github.com/WordOps/nginx-build/wiki/Generating-GPG-Keys)
 ```bash
-debuild -S -sa -k97BAD476
+debuild -S -sd -k97BAD476
 ```
 This is the key ID for WordOps GPG key. You will be asked for a password. Get the password for the GPG key.
 
@@ -74,7 +74,7 @@ This is the key ID for WordOps GPG key. You will be asked for a password. Get th
 11. Checkout the repository. If you don't have a repository, go to [Opensuse Build Service](https://build.opensuse.org), and create one
 ```bash
 cd ~
-osc co home:virtubox
+osc co home:virtubox:WordOps
 ```
 **Warning**: The repository name is case sensitive.
 
@@ -89,7 +89,7 @@ directory. Only the files you already see [here](https://build.opensuse.org/pack
 will be necessary.  
 Copy the files from `~/PPA/nginx` to `~/home:virtubox/nginx`.
 ```bash
-rsync -avzP --exclude="modules" --exclude="nginx-1.16.0" ~/PPA/nginx/ ~/home:virtubox:WordOps/nginx/
+rsync -avzP --exclude="modules" --exclude="nginx-1.16.1" ~/PPA/nginx/ ~/home:virtubox:WordOps/nginx/
 ```
 
 14. Add the new files to the repo.
